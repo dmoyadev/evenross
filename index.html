@@ -65,6 +65,8 @@ header{
 }
 header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 header svg{display:block;width:clamp(5.5rem,8vw,7.25rem);height:auto}
+header nav{display:flex;align-items:center;gap:1.5rem}
+#idioma{min-height:44px;padding:0;font:inherit;color:var(--verde);background:none;border:0;cursor:pointer}
 header a:last-child{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
 
 main{position:relative}
@@ -84,7 +86,6 @@ h1 span{display:block;width:max-content}
 .bajo p:first-child{font-size:clamp(1.625rem,2.4vw,2.25rem);line-height:1.1}
 .reto{color:var(--verde)}
 .reto>*{display:inline-block;padding:.5em 0;margin:-.5em 0;font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.reto a{color:var(--cobre);text-decoration-thickness:1px;text-underline-offset:.25em}
 #aviso{
   position:absolute;left:0;top:0;z-index:1;width:max-content;pointer-events:none;
   font-size:clamp(1.5rem,2.6vw,2.5rem);line-height:1;opacity:0;transition:opacity .35s;
@@ -122,6 +123,13 @@ h1 span{display:block;width:max-content}
   font-size:1.75rem;font-weight:400;border-radius:2px;transition:background-color .25s;
 }
 .boton:hover{background:var(--cobre)}
+/* La invitación sale en el hueco de la cara; sin WebGL, junto al titular. */
+#entra{z-index:2;min-height:4.25rem;background:var(--cobre);font-size:clamp(2.125rem,3vw,2.75rem);line-height:1;animation:abre .7s cubic-bezier(.2,.8,.2,1) both,late 1.8s .9s ease-out 4}
+#entra:hover{background:var(--papel)}
+#entra[hidden]{display:none}
+.gl #entra{position:absolute;left:calc(var(--margen)*-1);top:0}
+@keyframes abre{from{clip-path:inset(50% -30px);opacity:0}to{clip-path:inset(-30px)}}
+@keyframes late{from{box-shadow:0 0 0 0 rgba(217,154,114,.65)}to{box-shadow:0 0 0 26px rgba(217,154,114,0)}}
 footer{margin-top:clamp(2.5rem,8vh,5rem);color:var(--verde);font-size:1.25rem}
 
 @media (orientation:portrait){
@@ -134,7 +142,7 @@ footer{margin-top:clamp(2.5rem,8vh,5rem);color:var(--verde);font-size:1.25rem}
   h1{font-size:28vh}
   .bajo{margin-top:.5rem}
   #contacto{padding-top:2rem}
-  #contacto h2{font-size:21vh;text-wrap:nowrap}
+  #contacto h2{font-size:min(21vh,8.4vw);text-wrap:nowrap}
   #contacto p{margin:.75rem 0 1.25rem}
   footer{margin-top:1.25rem}
 }
@@ -143,7 +151,7 @@ footer{margin-top:clamp(2.5rem,8vh,5rem);color:var(--verde);font-size:1.25rem}
 }
 @media (prefers-reduced-motion:reduce){
   #inicio{height:auto}
-  *{transition:none!important}
+  *{transition:none!important;animation:none!important}
 }
 @media (forced-colors:active){
   #retrato{display:none}
@@ -156,38 +164,42 @@ footer{margin-top:clamp(2.5rem,8vh,5rem);color:var(--verde);font-size:1.25rem}
 
 <header>
   <a href="/">
-    <svg viewBox="18 20 404 321" width="404" height="321" role="img" aria-label="Even Ross, inicio">
+    <svg viewBox="18 20 404 321" width="404" height="321" role="img" aria-label="Even Ross, inicio" data-en-aria="Even Ross, home">
       <path fill="#028881" d="M172.7 209.2C181.2 233 175.8 241 174.5 254C206.2 251.5 241.2 232.4 259.8 199.6C281.5 161.5 262.6 136.9 277.1 103.6C292.2 69.1 329.8 58 363.4 77.2L392.3 40.3C368.2 22.9 336.4 18.7 312 23C292.2 26.6 261.8 38.5 242.6 70.1C222.4 103.3 227.7 130.3 226.7 149C224.4 190.8 190 208 172.7 209.2Z"/>
       <path fill="currentColor" d="M176.6 253.9C180.4 233.9 180.4 226.4 175.4 208.9C132.9 214.7 103.7 180.4 98.4 154.3L221.9 154.3L221.9 116.2L99.4 116.2C109.3 87 132.4 68.5 158.7 65.2C193.1 60.9 216.5 84.1 223.6 108.7C224.8 94.3 233.1 73.4 245.5 57.1C217.1 17.1 147.9 5.9 97.2 47.6C63.9 74.9 35.2 127.2 58.3 182.7C74.5 221.6 114.7 258.9 176.6 253.9Z"/>
       <path fill="currentColor" fill-rule="evenodd" d="M73.1 323.1L62.3 320.1C57.6 327.2 51.5 328.8 46.5 328.4C38.4 327.8 32.8 322.1 31.1 314.6L75.7 314.6C77 296.3 66.9 285 54.5 281.9C39.7 278.2 24.3 286.9 20 301.9C15.9 316.6 23.5 332.8 38 337.8C49.2 341.7 65.3 339.3 73.1 323.1ZM63.5 304.2L31.1 304.2C33.5 298.8 37.1 292 46.9 291.8C54.5 291.6 60.8 295.5 63.5 304.2ZM72.1 282.1L93.8 338.7L105.1 338.7L126.8 282.2L114.6 282.2L99.6 322.9L84.3 282.1L72.1 282.1ZM176.2 323.1L165.4 320.1C160.8 327.2 154.7 328.8 149.6 328.4C141.5 327.8 135.9 322.1 134.2 314.6L178.8 314.6C180.1 296.3 170 285 157.6 281.9C142.8 278.2 127.4 286.9 123.2 301.9C119 316.6 126.6 332.8 141.1 337.8C152.3 341.7 168.4 339.3 176.2 323.1ZM166.5 304.2L134 304.2C136.4 298.8 140.1 292 149.9 291.8C157.5 291.6 163.7 295.5 166.5 304.2ZM182.1 338.6L193.8 338.6C193.9 325.7 193.7 307.5 193.9 303.7C194.9 289 216.6 288.5 218 303.9C218.5 308.8 218 327.8 218.3 338.7L229.8 338.7C229.6 311.7 230.7 303.9 228.3 296.8C221.4 275.4 188.9 276 183 298.4C181.4 304.5 182.3 310.3 182.1 338.6ZM248.7 338.8L260.2 338.8C261 303.3 255.6 291.7 275.7 292.5L277.1 282.1C257.1 278.9 249.6 291.2 248.7 301.6C248.3 307.3 248.4 330.3 248.7 338.8ZM274.9 310.3a28.7 29.2 0 1 0 57.4 0a28.7 29.2 0 1 0 -57.4 0ZM286.7 310.3a16.9 17.9 0 1 0 33.8 0a16.9 17.9 0 1 0 -33.8 0ZM339.1 321.5L331.8 329.9C337.2 336 343.9 339.5 353.3 339.8C367.2 340.3 372.7 333 374.6 328.2C376.7 323 377.5 313.4 365 307.9C356.9 304.3 346.8 304 345.8 298C344.4 290.4 359.7 287.8 367.8 297.9L374.8 289.2C369.2 283.3 361.5 280.4 352.7 281C339.2 281.9 333.1 290.7 334.2 299.5C335.1 306.5 340 310 344.5 312.1C353.3 316.3 362.6 316.4 363.5 322.3C364.8 330.4 348.3 333.3 339.1 321.5ZM383.9 321.5L376.6 329.9C382 336 388.7 339.5 398.1 339.8C412 340.3 417.5 333 419.4 328.2C421.5 323 422.3 313.4 409.8 307.9C401.7 304.3 391.6 304 390.6 298C389.2 290.4 404.5 287.8 412.6 297.9L419.6 289.2C414 283.3 406.3 280.4 397.5 281C384 281.9 377.9 290.7 379 299.5C379.9 306.5 384.8 310 389.3 312.1C398.1 316.3 407.4 316.4 408.3 322.3C409.6 330.4 393.1 333.3 383.9 321.5Z"/>
     </svg>
   </a>
-  <a href="#contacto">Hable con Nadie</a>
+  <nav>
+    <button id="idioma" type="button" data-en="Español">English</button>
+    <a href="#contacto" data-en="Talk to Nobody">Hable con Nadie</a>
+  </nav>
 </header>
 
 <main>
   <section id="inicio">
     <div class="marco sin-cara">
-      <h1><span>Nadie es</span> <span>imprescindible.</span></h1>
+      <h1><span data-en="Nobody is">Nadie es</span> <span data-en="indispensable.">imprescindible.</span></h1>
       <div class="bajo">
-        <p>Por eso dirige Even Ross.</p>
-        <p class="reto"><button type="button">Intente verle la cara.</button></p>
+        <p data-en="That’s why Nobody runs Even Ross.">Por eso dirige Even Ross.</p>
+        <a class="boton" id="entra" href="/proceso" data-en="Introduce yourself" hidden>Preséntese</a>
+        <p class="reto"><button type="button" data-en="Try to see his face.">Intente verle la cara.</button></p>
       </div>
     </div>
     <p id="aviso" role="status"></p>
   </section>
 
-  <section class="dentro" aria-label="Sobre Nadie">
-    <p class="voz"><span>Nadie lo vio venir.</span></p>
-    <p class="voz"><span>Nadie sabe cómo acaba.</span></p>
-    <p class="voz"><span>Nadie tiene la última palabra.</span></p>
+  <section class="dentro" aria-label="Sobre Nadie" data-en-aria="About Nobody">
+    <p class="voz"><span data-en="Nobody saw it coming.">Nadie lo vio venir.</span></p>
+    <p class="voz"><span data-en="Nobody knows how it ends.">Nadie sabe cómo acaba.</span></p>
+    <p class="voz"><span data-en="Nobody has the last word.">Nadie tiene la última palabra.</span></p>
   </section>
 
   <section id="contacto">
-    <h2>Nadie le atenderá.</h2>
-    <p>Si a Nadie le interesa, tendrá respuesta.</p>
-    <div><a class="boton" href="mailto:nadie@evenross.com">Hable con Nadie</a></div>
-    <footer>© 2026 Even Ross. Nadie se hace responsable.</footer>
+    <h2 data-en="Nobody will see you now.">Nadie le atenderá.</h2>
+    <p data-en="If Nobody cares, you’ll get a reply.">Si a Nadie le interesa, tendrá respuesta.</p>
+    <div><a class="boton" href="mailto:nadie@evenross.com" data-en="Talk to Nobody">Hable con Nadie</a></div>
+    <footer data-en="© 2026 Even Ross. Nobody is responsible.">© 2026 Even Ross. Nadie se hace responsable.</footer>
   </section>
 </main>
 
@@ -351,10 +363,33 @@ void main(){
   const textos = [[$('h1'), $('.bajo')], [$('h2'), $('footer')], [$('h1 span:last-child'), $('.bajo')]];
   const voces = [...document.querySelectorAll('.voz span')];
 
+  // ---- Idioma ----
+  // Manda ?en o ?es; si no, lo último elegido; si no, el idioma del navegador.
+  let idioma = (location.search.match(/^\?(en|es)\b/) || [])[1];
+  const recuerda = () => { try { localStorage.idioma = idioma; } catch {} };
+  if (idioma) recuerda();
+  else {
+    try { idioma = localStorage.idioma; } catch {}
+    idioma ||= /^(es|ca|gl|eu)\b/.test(navigator.language) ? 'es' : 'en';
+  }
+  const t = (es, en) => idioma === 'en' ? en : es;
+  function traduce() {
+    document.documentElement.lang = idioma;
+    for (const e of document.querySelectorAll('[data-en]')) { e.dataset.es ??= e.innerHTML; e.innerHTML = e.dataset[idioma]; }
+    for (const e of document.querySelectorAll('[data-en-aria]')) { e.dataset.esAria ??= e.getAttribute('aria-label'); e.setAttribute('aria-label', e.dataset[idioma + 'Aria']); }
+    $('#idioma').lang = t('en', 'es');
+  }
+  const alCambiar = f => {
+    $('#idioma').onclick = () => { idioma = t('en', 'es'); recuerda(); history.replaceState(null, '', location.pathname); traduce(); f(); };
+  };
+  // ---- Fin del idioma ----
+  traduce();
+  alCambiar(() => { aviso.textContent = ''; pide(); });
+
   // Nadie le espera (en la otra pestaña también).
   const titulo = document.title;
   document.addEventListener('visibilitychange', () => {
-    document.title = document.hidden ? 'Nadie le espera' : titulo;
+    document.title = document.hidden ? t('Nadie le espera', 'Nobody is waiting') : titulo;
     if (!document.hidden) pide();
   });
 
@@ -429,15 +464,16 @@ void main(){
 
   // ---- Escena ----
   const TAN = .3, CARA = [0, 1.045, .4];
-  const frases = ['Ahí no.', 'He dicho que no.', 'Insiste usted mucho.', 'Ya que insiste…'];
-  const reto = $('.reto'), cara = { x: 0, y: 0 };
+  const frases = [['Ahí no.', 'Not there.'], ['He dicho que no.', 'I said no.'], ['Insiste usted mucho.', 'You do insist.'], ['Ya que insiste…', 'Since you insist…']];
+  const reto = $('.reto'), entra = $('#entra'), cara = { x: 0, y: 0 };
   let intento = 0, negado = false, contado = false, intensidad = 1, nace = 0, t0 = 0, antes = 0, lentos = 0, limpio = false, pedido = 0;
 
   // A la cuarta, Nadie cede: se abre el proceso.
   const invita = () => {
     const foco = reto.contains(document.activeElement);
-    reto.innerHTML = '<a href="/proceso">Preséntese.</a>';
-    if (foco) reto.firstChild.focus();
+    entra.hidden = false;
+    reto.style.visibility = 'hidden';
+    if (foco) entra.focus({ preventScroll: true });
   };
   reto.firstChild.onclick = () => { Object.assign(meta, cara); ultimo = performance.now(); negado = contado = false; pide(); };
   try { if (localStorage.evenross) invita(); } catch {}
@@ -507,17 +543,19 @@ void main(){
       const fx = Math.sin(yaw) * CARA[2], dist = z - Math.cos(yaw) * CARA[2];
       const cx = fx / dist / half[0] + shift[0], cy = (CARA[1] - cam[1]) / dist / TAN;
       cara.x = cx; cara.y = cy;
+      // Quieto en el centro de la cara aunque ella gire: un botón no se persigue
+      if (scrollY < 2) entra.style.transform = `translate(${(shift[0] + 1) / 2 * W}px,${(1 - (CARA[1] - cam[1]) / (z - CARA[2]) / TAN) / 2 * H}px) translate(-50%,-50%)`;
       const en = !detras && p < .35 && nace > .9 &&
         Math.hypot((luz.x - cx) * dist * half[0] / .3, (luz.y - cy) * dist * TAN / .42) < 1;
       const suyo = en && ahora - ultimo < 3500; // la luz que deambula sola avisa, pero no cuenta
       if ((en && !negado) || (suyo && !contado)) {
-        aviso.textContent = frases[Math.min(intento, suyo ? 3 : 2)];
+        aviso.textContent = t(...frases[Math.min(intento, suyo ? 3 : 2)]);
         if (suyo && ++intento === 4) invita();
       }
       negado = en; contado = suyo;
       aviso.classList.toggle('si', en);
       if (en || p < .35) aviso.style.transform =
-        `translate(${(cx + 1) / 2 * W}px,${(1 - cy) / 2 * H + scrollY}px) translate(-50%,-120%)`;
+        `translate(${(cx + 1) / 2 * W}px,${(1 - cy) / 2 * H + scrollY}px) translate(-50%,calc(-100% - ${entra.hidden ? '.2em' : '3.1rem'}))`;
       intensidad += ((negado ? .06 : 1) - intensidad) * (calma ? 1 : 1 - Math.exp(-dt * (negado ? 9 : 3)));
 
       const zl = Math.min(1.25, z - .25), dl = z - zl;
