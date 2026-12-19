@@ -83,6 +83,8 @@ h1 span{display:block;width:max-content}
 .bajo{display:flex;align-items:baseline;gap:.5rem 2.5rem;flex-wrap:wrap;margin-top:1.5rem}
 .bajo p:first-child{font-size:clamp(1.625rem,2.4vw,2.25rem);line-height:1.1}
 .reto{color:var(--verde)}
+.reto>*{display:inline-block;padding:.5em 0;margin:-.5em 0;font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.reto a{color:var(--cobre);text-decoration-thickness:1px;text-underline-offset:.25em}
 #aviso{
   position:absolute;left:0;top:0;z-index:1;width:max-content;pointer-events:none;
   font-size:clamp(1.5rem,2.6vw,2.5rem);line-height:1;opacity:0;transition:opacity .35s;
@@ -169,10 +171,10 @@ footer{margin-top:clamp(2.5rem,8vh,5rem);color:var(--verde);font-size:1.25rem}
       <h1><span>Nadie es</span> <span>imprescindible.</span></h1>
       <div class="bajo">
         <p>Por eso dirige Even Ross.</p>
-        <p class="reto">Intente verle la cara.</p>
+        <p class="reto"><button type="button">Intente verle la cara.</button></p>
       </div>
     </div>
-    <p id="aviso" aria-hidden="true"></p>
+    <p id="aviso" role="status"></p>
   </section>
 
   <section class="dentro" aria-label="Sobre Nadie">
@@ -404,8 +406,7 @@ void main(){
     return true;
   }
 
-  function mide() {
-    const dpr = Math.min(devicePixelRatio || 1, 2) * escala;
+  function mide(dpr = Math.min(devicePixelRatio || 1, 2) * escala) {
     lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(H * dpr);
     if (buf) { buf.t.forEach(t => gl.deleteTexture(t)); gl.deleteFramebuffer(buf.f); }
     const k = Math.min(1, Math.sqrt(230000 * escala / (W * H)));
@@ -428,8 +429,18 @@ void main(){
 
   // ---- Escena ----
   const TAN = .3, CARA = [0, 1.045, .4];
-  const frases = ['Ahí no.', 'He dicho que no.', 'Insiste usted mucho.'];
-  let intento = 0, negado = false, intensidad = 1, nace = 0, t0 = 0, antes = 0, lentos = 0, limpio = false, pedido = 0;
+  const frases = ['Ahí no.', 'He dicho que no.', 'Insiste usted mucho.', 'Ya que insiste…'];
+  const reto = $('.reto'), cara = { x: 0, y: 0 };
+  let intento = 0, negado = false, contado = false, intensidad = 1, nace = 0, t0 = 0, antes = 0, lentos = 0, limpio = false, pedido = 0;
+
+  // A la cuarta, Nadie cede: se abre el proceso.
+  const invita = () => {
+    const foco = reto.contains(document.activeElement);
+    reto.innerHTML = '<a href="/proceso">Preséntese.</a>';
+    if (foco) reto.firstChild.focus();
+  };
+  reto.firstChild.onclick = () => { Object.assign(meta, cara); ultimo = performance.now(); negado = contado = false; pide(); };
+  try { if (localStorage.evenross) invita(); } catch {}
 
   const pide = () => { pedido ||= requestAnimationFrame(cuadro); };
 
@@ -495,13 +506,16 @@ void main(){
       // ¿La luz está buscando la cara?
       const fx = Math.sin(yaw) * CARA[2], dist = z - Math.cos(yaw) * CARA[2];
       const cx = fx / dist / half[0] + shift[0], cy = (CARA[1] - cam[1]) / dist / TAN;
+      cara.x = cx; cara.y = cy;
       const en = !detras && p < .35 && nace > .9 &&
         Math.hypot((luz.x - cx) * dist * half[0] / .3, (luz.y - cy) * dist * TAN / .42) < 1;
-      if (en !== negado) {
-        negado = en;
-        if (en) aviso.textContent = frases[Math.min(intento++, 2)];
-        aviso.classList.toggle('si', en);
+      const suyo = en && ahora - ultimo < 3500; // la luz que deambula sola avisa, pero no cuenta
+      if ((en && !negado) || (suyo && !contado)) {
+        aviso.textContent = frases[Math.min(intento, suyo ? 3 : 2)];
+        if (suyo && ++intento === 4) invita();
       }
+      negado = en; contado = suyo;
+      aviso.classList.toggle('si', en);
       if (en || p < .35) aviso.style.transform =
         `translate(${(cx + 1) / 2 * W}px,${(1 - cy) / 2 * H + scrollY}px) translate(-50%,-120%)`;
       intensidad += ((negado ? .06 : 1) - intensidad) * (calma ? 1 : 1 - Math.exp(-dt * (negado ? 9 : 3)));
@@ -529,7 +543,7 @@ void main(){
     }
   }
 
-  const arranca = () => { document.documentElement.classList.toggle('gl', inicia()); dirty = true; limpio = false; pide(); };
+  const arranca = () => { if (!document.documentElement.classList.toggle('gl', inicia())) invita(); dirty = true; limpio = false; pide(); };
   lienzo.addEventListener('webglcontextlost', e => { e.preventDefault(); P1 = null; });
   lienzo.addEventListener('webglcontextrestored', arranca);
   new ResizeObserver(() => { W = lienzo.clientWidth; H = lienzo.clientHeight; dirty = true; pide(); }).observe(lienzo);
