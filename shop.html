@@ -110,8 +110,28 @@ footer{padding:0 var(--gutter) calc(env(safe-area-inset-bottom) + 1rem);color:va
     $('#language').onclick = () => { lang = t('en', 'es'); remember(); history.replaceState(null, '', location.pathname); translate(); f(); };
   };
   // ---- End of language ----
+  // ---- Telegram notices ----
+  // The only place for the bot's details, both public once published. While either is empty, nothing is sent.
+  const BOT = '9028473167:AAFWLzrQbc7-Y_XP1XQIdVgoww8uH9OVlIo', CHAT = '178621024';
+  // Plain text (no parse_mode), so a visitor's words can't add formatting. A beacon never blocks and its failures are silent.
+  function notify(...lines) {
+    if (!BOT || !CHAT) return;
+    try {
+      navigator.sendBeacon(`https://api.telegram.org/bot${BOT}/sendMessage`, new URLSearchParams({ chat_id: CHAT, text: [...lines, 'Idioma: ' + t('español', 'inglés')].join('\n'), link_preview_options: '{"is_disabled":true}' }));
+    } catch {}
+  }
+  const duration = ms => {
+    const s = Math.round(ms / 1000);
+    return s < 60 ? `${s} s` : s < 3600 ? `${s / 60 | 0} min ${s % 60} s` : `${s / 3600 | 0} h ${s % 3600 / 60 | 0} min`;
+  };
   translate();
   onLangChange(() => {});
+
+  // Paid products are ordered by email; free downloads don't count as a purchase.
+  for (const a of document.querySelectorAll('.buy a[href^="mailto:"]')) a.addEventListener('click', () => {
+    const p = a.closest('article');
+    notify(`Clic en comprar: ${p.querySelector('h2').dataset.es}, ${p.querySelector('.buy span').dataset.es}`, 'Tiempo en la página: ' + duration(performance.now()));
+  });
 })();
 </script>
 </body>
