@@ -81,6 +81,7 @@ footer{padding:0 var(--gutter) calc(env(safe-area-inset-bottom) + 1rem);color:va
         <p data-en="Nobody will solve your problems.">Nadie resolverá sus problemas.</p>
         <p class="note" data-en="One hour alone with Even Ross. Nobody will understand you better.">Una hora a solas con Even Ross. Nadie le entenderá mejor.</p>
         <p class="buy"><span data-en="€1,000">1.000 €</span> <a class="btn es" href="mailto:nadie@evenross.com?subject=Solicitud%20de%20consultor%C3%ADa%20privada&amp;body=Buenos%20d%C3%ADas%3A%0D%0A%0D%0ASolicito%20una%20hora%20de%20consultor%C3%ADa%20privada%20con%20Even%20Ross%2C%20por%201.000%20%E2%82%AC.%0D%0A%0D%0AMi%20problema%3A%0D%0A%0D%0ACu%C3%A1ndo%20me%20viene%20bien%3A%0D%0A%0D%0ANadie%20me%20lo%20ha%20recomendado.%0D%0A%0D%0AUn%20saludo%2C%0D%0A">Comprar</a><a class="btn en" href="mailto:nadie@evenross.com?subject=Private%20consulting%20request&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20one%20hour%20of%20private%20consulting%20with%20Even%20Ross%2C%20for%20%E2%82%AC1%2C000.%0D%0A%0D%0AMy%20problem%3A%0D%0A%0D%0AWhen%20it%20suits%20me%3A%0D%0A%0D%0ANobody%20recommended%20you.%0D%0A%0D%0AKind%20regards%2C%0D%0A">Buy</a></p>
+        <div role="status"><p class="note" hidden><span class="es">¿No se abre su correo? Nadie le espera en <a href="https://mail.google.com/mail/?view=cm&amp;to=nadie@evenross.com&amp;su=Solicitud%20de%20consultor%C3%ADa%20privada&amp;body=Buenos%20d%C3%ADas%3A%0D%0A%0D%0ASolicito%20una%20hora%20de%20consultor%C3%ADa%20privada%20con%20Even%20Ross%2C%20por%201.000%20%E2%82%AC.%0D%0A%0D%0AMi%20problema%3A%0D%0A%0D%0ACu%C3%A1ndo%20me%20viene%20bien%3A%0D%0A%0D%0ANadie%20me%20lo%20ha%20recomendado.%0D%0A%0D%0AUn%20saludo%2C%0D%0A" target="_blank" rel="noopener">Gmail</a> o en nadie@evenross.com.</span><span class="en">Email didn’t open? Nobody is waiting for you on <a href="https://mail.google.com/mail/?view=cm&amp;to=nadie@evenross.com&amp;su=Private%20consulting%20request&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20one%20hour%20of%20private%20consulting%20with%20Even%20Ross%2C%20for%20%E2%82%AC1%2C000.%0D%0A%0D%0AMy%20problem%3A%0D%0A%0D%0AWhen%20it%20suits%20me%3A%0D%0A%0D%0ANobody%20recommended%20you.%0D%0A%0D%0AKind%20regards%2C%0D%0A" target="_blank" rel="noopener">Gmail</a> or at nadie@evenross.com.</span></p></div>
       </div>
     </article>
 </main>
@@ -130,6 +131,7 @@ footer{padding:0 var(--gutter) calc(env(safe-area-inset-bottom) + 1rem);color:va
   // Paid products are ordered by email; free downloads don't count as a purchase.
   for (const a of document.querySelectorAll('.buy a[href^="mailto:"]')) a.addEventListener('click', () => {
     const p = a.closest('article');
+    p.querySelector('[role=status] p').hidden = false;
     notify(`Clic en comprar: ${p.querySelector('h2').dataset.es}, ${p.querySelector('.buy span').dataset.es}`, 'Tiempo en la página: ' + duration(performance.now()));
   });
 })();
