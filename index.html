@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Even Ross</title>
-<meta name="description" content="Nadie es imprescindible. Por eso dirige Even Ross.">
+<title data-en="Even Ross: Nobody is indispensable">Even Ross: Nadie es imprescindible</title>
+<meta name="description" content="Nadie es imprescindible. Por eso dirige Even Ross. Pase, Nadie le está esperando.">
 <link rel="canonical" href="https://evenross.com/">
+<link rel="alternate" hreflang="es" href="https://evenross.com/">
+<link rel="alternate" hreflang="en" href="https://evenross.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://evenross.com/">
 <meta name="theme-color" content="#061120">
 <meta name="color-scheme" content="dark">
 
@@ -22,7 +25,8 @@
 <meta property="og:image:alt" content="Retrato grabado en líneas de una persona con traje. Donde debería estar la cara no hay nada.">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1 -82 440 440'%3E%3Crect x='1' y='-82' width='440' height='440' rx='70' fill='%23001938'/%3E%3Cpath fill='%230aa398' d='M172.7 209.2C181.2 233 175.8 241 174.5 254C206.2 251.5 241.2 232.4 259.8 199.6C281.5 161.5 262.6 136.9 277.1 103.6C292.2 69.1 329.8 58 363.4 77.2L392.3 40.3C368.2 22.9 336.4 18.7 312 23C292.2 26.6 261.8 38.5 242.6 70.1C222.4 103.3 227.7 130.3 226.7 149C224.4 190.8 190 208 172.7 209.2Z'/%3E%3Cpath fill='%23fff' d='M176.6 253.9C180.4 233.9 180.4 226.4 175.4 208.9C132.9 214.7 103.7 180.4 98.4 154.3L221.9 154.3L221.9 116.2L99.4 116.2C109.3 87 132.4 68.5 158.7 65.2C193.1 60.9 216.5 84.1 223.6 108.7C224.8 94.3 233.1 73.4 245.5 57.1C217.1 17.1 147.9 5.9 97.2 47.6C63.9 74.9 35.2 127.2 58.3 182.7C74.5 221.6 114.7 258.9 176.6 253.9Z'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://evenross.com/#site","url":"https://evenross.com/","name":"Even Ross","inLanguage":["es","en"],"about":{"@id":"https://evenross.com/#brand"}},{"@type":"Brand","@id":"https://evenross.com/#brand","name":"Even Ross","url":"https://evenross.com/","logo":"https://evenross.com/logo-evenross.svg","slogan":["Nadie es imprescindible.","Nobody is indispensable."],"sameAs":["https://www.instagram.com/not.evenross/"]}]}</script>
 
 <style>
 /* Imbue, The Imbue Project Authors, SIL Open Font License 1.1 */
@@ -84,6 +88,7 @@ h1{font-size:clamp(4rem,min(15.5vw,31vh),17rem);width:max-content;padding-bottom
 h1 span{display:block;width:max-content}
 .sub{display:flex;align-items:baseline;gap:.5rem 2.5rem;flex-wrap:wrap;margin-top:1.5rem}
 .sub p:first-child{font-size:clamp(1.625rem,2.4vw,2.25rem);line-height:1.1}
+.links a{display:inline-block;padding:.5em 0;margin:-.5em 1.25rem -.5em 0;text-decoration-thickness:1px;text-underline-offset:.25em}
 .dare{color:var(--green)}
 .dare>*{display:inline-block;padding:.5em 0;margin:-.5em 0;font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #notice{
@@ -185,6 +190,7 @@ footer a{padding:.5rem 0;margin:-.5rem 0;text-decoration-thickness:1px;text-unde
         <p data-en="That’s why Nobody runs Even Ross.">Por eso dirige Even Ross.</p>
         <a class="btn" id="enter" href="/proceso" data-en="Introduce yourself" hidden>Preséntese</a>
         <p class="dare"><button type="button" data-en="Try to see his face.">Intente verle la cara.</button></p>
+        <p class="links"><a href="/shop" data-en="Shop">Tienda</a> <a href="https://www.instagram.com/not.evenross/" rel="me">Instagram</a></p>
       </div>
     </div>
     <p id="notice" role="status"></p>
@@ -200,7 +206,7 @@ footer a{padding:.5rem 0;margin:-.5rem 0;text-decoration-thickness:1px;text-unde
     <h2 data-en="Nobody will see you now.">Nadie le atenderá.</h2>
     <p data-en="If Nobody cares, you’ll get a reply.">Si a Nadie le interesa, tendrá respuesta.</p>
     <div><a class="btn" href="mailto:nadie@evenross.com" data-en="Talk to Nobody">Hable con Nadie</a></div>
-    <footer><span data-en="© 2026 Even Ross. Nobody is responsible.">© 2026 Even Ross. Nadie se hace responsable.</span> <a href="/shop" data-en="Shop">Tienda</a></footer>
+    <footer><span data-en="© 2026 Even Ross. Nobody is responsible.">© 2026 Even Ross. Nadie se hace responsable.</span> <a href="/it-was-nobody" data-en="It was Nobody">Ha sido Nadie</a> <a href="/nobody-of-the-year" data-en="Nobody of the year">Nadie del año</a> <a href="/shop" data-en="Shop">Tienda</a></footer>
   </section>
 </main>
 
@@ -365,13 +371,13 @@ void main(){
   const voices = [...document.querySelectorAll('.voice span')];
 
   // ---- Language ----
-  // ?en or ?es wins; then the last choice; then the browser language.
-  let lang = (location.search.match(/^\?(en|es)\b/) || [])[1];
+  // /en/, ?en or ?es wins; then the last choice; then the browser language. Crawlers get each address in its own language.
+  let lang = (location.pathname.match(/^\/(en)(?=\/|$)/) || location.search.match(/^\?(en|es)\b/) || [])[1];
   const remember = () => { try { localStorage.idioma = lang; } catch {} };
   if (lang) remember();
   else {
     try { lang = localStorage.idioma; } catch {}
-    lang ||= /^(es|ca|gl|eu)\b/.test(navigator.language) ? 'es' : 'en';
+    lang ||= /bot\b|google-inspection/i.test(navigator.userAgent) || /^(es|ca|gl|eu)\b/.test(navigator.language) ? 'es' : 'en';
   }
   const t = (es, en) => lang === 'en' ? en : es;
   function translate() {
@@ -381,15 +387,19 @@ void main(){
     $('#language').lang = t('en', 'es');
   }
   const onLangChange = f => {
-    $('#language').onclick = () => { lang = t('en', 'es'); remember(); history.replaceState(null, '', location.pathname); translate(); f(); };
+    $('#language').onclick = () => { lang = t('en', 'es'); remember(); translate(); f();
+      const path = location.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
+      history.replaceState(null, '', t(path, '/en' + path));
+    };
   };
   // ---- End of language ----
   translate();
   onLangChange(() => { notice.textContent = ''; schedule(); });
 
   // Nobody is waiting (in the other tab too).
-  const title = document.title;
+  let title = document.title;
   document.addEventListener('visibilitychange', () => {
+    if (document.hidden) title = document.title;
     document.title = document.hidden ? t('Nadie le espera', 'Nobody is waiting') : title;
     if (!document.hidden) schedule();
   });
@@ -411,7 +421,8 @@ void main(){
   addEventListener('scroll', () => schedule(), { passive: true });
 
   // ---- WebGL ----
-  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' });
+  // Without a graphics card the portrait would block the page for seconds: the striped silhouette stays instead.
+  const gl = canvas.getContext('webgl2', { failIfMajorPerformanceCaveat: true, alpha: false, antialias: false, powerPreference: 'high-performance' });
   let P1, P2, buf, scale = 1, dirty = true;
 
   function program(source) {
